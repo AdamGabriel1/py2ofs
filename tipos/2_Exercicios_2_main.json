@@ -1,0 +1,13 @@
+{
+  "_aviso": "palpites gerados por tools/preencher_tipos.py: revisar antes de usar",
+  "_fontes": {
+    "Forma.__init__.area": "nome",
+    "Forma.__init__.perimetro": "nome",
+    "Forma.area": "nome",
+    "Forma.primetro": "nome"
+  },
+  "Forma.__init__.area": "float",
+  "Forma.__init__.perimetro": "float",
+  "Forma.area": "float",
+  "Forma.primetro": "int"
+}

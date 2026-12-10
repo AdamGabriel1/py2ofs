@@ -1,0 +1,44 @@
+// Gerado por py2ofs a partir de Python. Revise os avisos.
+// py2ofs: linha 2: print com vários argumentos: separados por espaço
+// py2ofs: linha 4: print com vários argumentos: separados por espaço
+vein py2_range_list(a: stone, b: stone) -> Array<stone> {
+    forge out: Array<stone> = [];
+    forge i: stone = a;
+    while (i < b) { ofs_array_push(out, i); i = i + 1; }
+    return out;
+}
+
+vein py2_slice_str(s: obsidian, a: stone, b: stone) -> obsidian {
+    forge n: stone = ofs_str_len(s);
+    if (a < 0) { a = a + n; }
+    if (b < 0) { b = b + n; }
+    if (a < 0) { a = 0; }
+    if (b > n) { b = n; }
+    if (b <= a) { return ""; }
+    return ofs_str_substr(s, a, b - a);
+}
+
+vein py2_slice_stone(xs: Array<stone>, a: stone, b: stone) -> Array<stone> {
+    forge n: stone = ofs_array_len(xs);
+    if (a < 0) { a = a + n; }
+    if (b < 0) { b = b + n; }
+    if (a < 0) { a = 0; }
+    if (b > n) { b = n; }
+    forge out: Array<stone> = [];
+    forge i: stone = a;
+    while (i < b) { ofs_array_push(out, xs[i]); i = i + 1; }
+    return out;
+}
+
+core main() {
+    forge nums: Array<stone>;
+    forge nome: obsidian;
+    forge cp: Array<stone>;
+    nums = py2_range_list(1, 6);
+    echo("" + nums[1] + " " + nums[ofs_array_len(nums) - 1]);
+    nome = "Maria Silva";
+    echo("" + py2_slice_str(nome, 0, 5) + " " + py2_slice_str(nome, 6, ofs_str_len(nome)) + " " + py2_slice_str(nome, -(5), ofs_str_len(nome)));
+    cp = py2_slice_stone(nums, 0, ofs_array_len(nums));
+    echo(cp[0]);
+}
+

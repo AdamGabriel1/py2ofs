@@ -1,0 +1,33 @@
+{
+  "_aviso": "palpites gerados por tools/preencher_tipos.py: revisar antes de usar",
+  "_fontes": {
+    "Animal.__init__.cor": "padrão",
+    "Animal.__init__.altura": "nome",
+    "Animal.__init__.peso": "nome",
+    "Animal.cor": "padrão",
+    "Animal.altura": "nome",
+    "Animal.peso": "nome",
+    "GerenciadorDeDados.determinar_dia_da_semana.mes": "uso no corpo",
+    "Barraquinha.adicionar_item_ao_cardapio.item": "padrão",
+    "Barraquinha.remover_item_do_cardapio.item": "padrão",
+    "Barraquinha.alterar_preco_de_item_ao_cardapio.item": "padrão",
+    "Barraquinha.alterar_preco_de_item_ao_cardapio.novo_preco": "nome",
+    "Loja.remover_produto.nome_produto": "padrão",
+    "Loja.verificar_estoque.nome_produto": "padrão",
+    "Moto.acelerar.incremento": "nome"
+  },
+  "Animal.__init__.cor": "str",
+  "Animal.__init__.altura": "float",
+  "Animal.__init__.peso": "float",
+  "Animal.cor": "str",
+  "Animal.altura": "float",
+  "Animal.peso": "float",
+  "GerenciadorDeDados.determinar_dia_da_semana.mes": "int",
+  "Barraquinha.adicionar_item_ao_cardapio.item": "str",
+  "Barraquinha.remover_item_do_cardapio.item": "str",
+  "Barraquinha.alterar_preco_de_item_ao_cardapio.item": "str",
+  "Barraquinha.alterar_preco_de_item_ao_cardapio.novo_preco": "float",
+  "Loja.remover_produto.nome_produto": "str",
+  "Loja.verificar_estoque.nome_produto": "str",
+  "Moto.acelerar.incremento": "float"
+}

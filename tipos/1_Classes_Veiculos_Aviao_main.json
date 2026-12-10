@@ -1,0 +1,13 @@
+{
+  "_aviso": "palpites gerados por tools/preencher_tipos.py: revisar antes de usar",
+  "_fontes": {
+    "Aviao.registrar_manutencao.tempo": "padrão",
+    "Aviao.verificar_disponibilidade_passageiros.quantidade": "padrão",
+    "Aviao.verificar_disponibilidade_carga.peso": "nome",
+    "Aviao.calcular_distancia_restante.combustivel": "padrão"
+  },
+  "Aviao.registrar_manutencao.tempo": "str",
+  "Aviao.verificar_disponibilidade_passageiros.quantidade": "str",
+  "Aviao.verificar_disponibilidade_carga.peso": "float",
+  "Aviao.calcular_distancia_restante.combustivel": "str"
+}

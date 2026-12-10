@@ -1,0 +1,105 @@
+// Gerado por py2ofs a partir de Python. Revise os avisos.
+habit Forma {
+    vein area(self) -> stone;
+    vein descrever(self) -> obsidian;
+}
+
+monolith Retangulo {
+    nome: obsidian
+    base: stone
+    altura: stone
+}
+
+impl Retangulo {
+    vein new(base: stone, altura: stone) -> Retangulo {
+        forge obj: Retangulo;
+        obj._init(base, altura);
+        return obj;
+    }
+
+    vein _init(self, base: stone, altura: stone) {
+        self._init__Forma("retangulo");
+        self.base = base;
+        self.altura = altura;
+    }
+
+    vein _init__Forma(self, nome: obsidian) {
+        self.nome = nome;
+    }
+
+    vein descrever__Forma(self) -> obsidian {
+        return ((self.nome + " com area ") + ofs_stone_to_obsidian(self.area()));
+    }
+
+}
+
+impl Forma for Retangulo {
+    vein area(self) -> stone {
+        return (self.base * self.altura);
+    }
+
+    vein descrever(self) -> obsidian {
+        return ((self.nome + " com area ") + ofs_stone_to_obsidian(self.area()));
+    }
+
+}
+
+monolith Quadrado {
+    nome: obsidian
+    base: stone
+    altura: stone
+}
+
+impl Quadrado {
+    vein new(lado: stone) -> Quadrado {
+        forge obj: Quadrado;
+        obj._init(lado);
+        return obj;
+    }
+
+    vein _init(self, lado: stone) {
+        self._init__Retangulo(lado, lado);
+        self.nome = "quadrado";
+    }
+
+    vein _init__Retangulo(self, base: stone, altura: stone) {
+        self._init__Forma("retangulo");
+        self.base = base;
+        self.altura = altura;
+    }
+
+    vein area__Retangulo(self) -> stone {
+        return (self.base * self.altura);
+    }
+
+    vein _init__Forma(self, nome: obsidian) {
+        self.nome = nome;
+    }
+
+    vein descrever__Forma(self) -> obsidian {
+        return ((self.nome + " com area ") + ofs_stone_to_obsidian(self.area()));
+    }
+
+}
+
+impl Forma for Quadrado {
+    vein descrever(self) -> obsidian {
+        return (("[" + self.descrever__Forma()) + "]");
+    }
+
+    vein area(self) -> stone {
+        return (self.base * self.altura);
+    }
+
+}
+
+core main() {
+    forge formas: Array<Forma>;
+    forge tmp_1: Forma = Retangulo.new(2, 3);
+    forge tmp_2: Forma = Quadrado.new(4);
+    formas = [tmp_1, tmp_2];
+    cycle (f in formas) {
+        echo(f.descrever());
+    }
+}
+

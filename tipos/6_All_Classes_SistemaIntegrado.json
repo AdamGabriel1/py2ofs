@@ -1,0 +1,17 @@
+{
+  "_aviso": "palpites gerados por tools/preencher_tipos.py: revisar antes de usar",
+  "_fontes": {
+    "Baterista.add_saxofonista.saxofonista": "padrão",
+    "Saxofonista.toca_com.outro_musico": "padrão",
+    "Barraquinha.adicionar_item_ao_cardapio.item": "padrão",
+    "Barraquinha.remover_item_do_cardapio.item_nome": "padrão",
+    "Barraquinha.alterar_preco_item.item_nome": "padrão",
+    "Barraquinha.alterar_preco_item.novo_preco": "nome"
+  },
+  "Baterista.add_saxofonista.saxofonista": "str",
+  "Saxofonista.toca_com.outro_musico": "str",
+  "Barraquinha.adicionar_item_ao_cardapio.item": "str",
+  "Barraquinha.remover_item_do_cardapio.item_nome": "str",
+  "Barraquinha.alterar_preco_item.item_nome": "str",
+  "Barraquinha.alterar_preco_item.novo_preco": "float"
+}

@@ -1,0 +1,9 @@
+{
+  "_aviso": "palpites gerados por tools/preencher_tipos.py: revisar antes de usar",
+  "_fontes": {
+    "Ingresso.__init__.valor": "nome",
+    "Ingresso.valor": "nome"
+  },
+  "Ingresso.__init__.valor": "float",
+  "Ingresso.valor": "float"
+}

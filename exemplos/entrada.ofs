@@ -1,0 +1,13 @@
+// Gerado por py2ofs a partir de Python. Revise os avisos.
+// py2ofs: linha 1: input() vira etch(); o módulo io é anexado
+// py2ofs: linha 2: int(input()) vira etch_stone(): repete até digitar um inteiro
+// py2ofs: linha 3: print com vários argumentos: separados por espaço
+attach {io}
+core main() {
+    forge nome: obsidian;
+    forge idade: stone;
+    nome = etch("Nome: ");
+    idade = etch_stone("Idade: ");
+    echo("" + "Olá" + " " + nome + " " + idade);
+}
+

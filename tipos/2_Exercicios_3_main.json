@@ -1,0 +1,23 @@
+{
+  "_aviso": "palpites gerados por tools/preencher_tipos.py: revisar antes de usar",
+  "_fontes": {
+    "Ciclista.__init__.aposentado": "nome",
+    "Ciclista.__init__.peso": "nome",
+    "Atleta.__init__.aposentado": "nome",
+    "Atleta.__init__.peso": "nome",
+    "Atleta.peso": "nome",
+    "Corredor.__init__.aposentado": "nome",
+    "Corredor.__init__.peso": "nome",
+    "Nadador.__init__.aposentado": "nome",
+    "Nadador.__init__.peso": "nome"
+  },
+  "Ciclista.__init__.aposentado": "bool",
+  "Ciclista.__init__.peso": "float",
+  "Atleta.__init__.aposentado": "bool",
+  "Atleta.__init__.peso": "float",
+  "Atleta.peso": "float",
+  "Corredor.__init__.aposentado": "bool",
+  "Corredor.__init__.peso": "float",
+  "Nadador.__init__.aposentado": "bool",
+  "Nadador.__init__.peso": "float"
+}

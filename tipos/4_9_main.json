@@ -1,0 +1,7 @@
+{
+  "_aviso": "palpites gerados por tools/preencher_tipos.py: revisar antes de usar",
+  "_fontes": {
+    "encontrar_maior.lista": "padrão"
+  },
+  "encontrar_maior.lista": "str"
+}

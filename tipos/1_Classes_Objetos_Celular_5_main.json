@@ -1,0 +1,7 @@
+{
+  "_aviso": "palpites gerados por tools/preencher_tipos.py: revisar antes de usar",
+  "_fontes": {
+    "Celular.celulares": "padrão"
+  },
+  "Celular.celulares": "str"
+}

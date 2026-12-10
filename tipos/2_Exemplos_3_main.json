@@ -1,0 +1,9 @@
+{
+  "_aviso": "palpites gerados por tools/preencher_tipos.py: revisar antes de usar",
+  "_fontes": {
+    "Funcionario.setNome.nome": "padrão",
+    "Funcionario.setSalario.salario": "padrão"
+  },
+  "Funcionario.setNome.nome": "str",
+  "Funcionario.setSalario.salario": "str"
+}

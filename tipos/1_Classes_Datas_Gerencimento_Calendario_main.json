@@ -1,0 +1,15 @@
+{
+  "_aviso": "Calendario: tipos definidos a partir de evidência no código (não palpite). Ver _fontes.",
+  "_fontes": {
+    "Calendario.eventos": "add_evento(1, 'Teste1') e self.eventos[data].append(evento)",
+    "Calendario.feriados": "uso: data in self.feriados; texto impresso com self.feriados[data]",
+    "Calendario.__init__.feriados": "mesmo campo; main passa None",
+    "Calendario.__init__.eventos": "mesmo campo; main passa None",
+    "Calendario.determinar_dia_da_semana.mes": "mes < 3 e recebe self.meses.index(...)+1 (int)"
+  },
+  "Calendario.eventos": "dict[int, list[str]]",
+  "Calendario.feriados": "dict[int, str]",
+  "Calendario.__init__.feriados": "dict[int, str]",
+  "Calendario.__init__.eventos": "dict[int, list[str]]",
+  "Calendario.determinar_dia_da_semana.mes": "int"
+}

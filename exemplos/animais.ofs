@@ -1,0 +1,78 @@
+// Gerado por py2ofs a partir de Python. Revise os avisos.
+// py2ofs: linha 25: print com vários argumentos: separados por espaço
+monolith Animal {
+    nome: obsidian
+    patas: stone
+}
+
+impl Animal {
+    vein new(nome: obsidian, patas: stone) -> Animal {
+        forge obj: Animal;
+        obj._init(nome, patas);
+        return obj;
+    }
+
+    vein _init(self, nome: obsidian, patas: stone) {
+        self.nome = nome;
+        self.patas = patas;
+    }
+
+    vein falar(self) -> obsidian {
+        return (self.nome + " faz som");
+    }
+
+    vein definir_nome(self, novo: obsidian) {
+        self.nome = novo;
+    }
+
+}
+
+monolith Cachorro {
+    nome: obsidian
+    idade: stone
+    latidos: stone
+}
+
+impl Cachorro {
+    vein new(nome: obsidian, idade: stone = 3) -> Cachorro {
+        forge obj: Cachorro;
+        obj._init(nome, idade);
+        return obj;
+    }
+
+    vein _init(self, nome: obsidian, idade: stone = 3) {
+        self.nome = nome;
+        self.idade = idade;
+        self.latidos = 0;
+    }
+
+    vein latir(self, vezes: stone) {
+        forge cont: stone;
+        cont = 0;
+        while (cont < vezes) {
+            self.latidos = (self.latidos + 1);
+            cont = (cont + 1);
+        }
+        if (self.latidos > 5) {
+            echo("" + "muito" + " " + "barulho");
+        } else if (self.latidos == 0) {
+            echo("quieto");
+        } else {
+            echo(("latidos: " + ofs_stone_to_obsidian(self.latidos)));
+        }
+    }
+
+}
+
+core main() {
+    forge a: Animal;
+    forge c: Cachorro;
+    a = Animal.new("Rex", 4);
+    echo(a.falar());
+    cycle (forge i = 0; i < 3; i++) {
+        echo(i);
+    }
+    c = Cachorro.new("Bolinha");
+    c.latir(2);
+}
+

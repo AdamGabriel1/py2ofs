@@ -1,0 +1,9 @@
+{
+  "_aviso": "palpites gerados por tools/preencher_tipos.py: revisar antes de usar",
+  "_fontes": {
+    "Student.attends.classe": "padrão",
+    "Instructor.teaches.classe": "padrão"
+  },
+  "Student.attends.classe": "str",
+  "Instructor.teaches.classe": "str"
+}

@@ -1,0 +1,7 @@
+{
+  "_aviso": "palpites gerados por tools/preencher_tipos.py: revisar antes de usar",
+  "_fontes": {
+    "Cronograma.remover_horario.horario": "padrão"
+  },
+  "Cronograma.remover_horario.horario": "str"
+}

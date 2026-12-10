@@ -1,0 +1,62 @@
+// Gerado por py2ofs a partir de Python. Revise os avisos.
+// py2ofs: linha 3: print com vários argumentos: separados por espaço
+// py2ofs: linha 6: print com vários argumentos: separados por espaço
+vein py2_slice_obsidian(xs: Array<obsidian>, a: stone, b: stone) -> Array<obsidian> {
+    forge n: stone = ofs_array_len(xs);
+    if (a < 0) { a = a + n; }
+    if (b < 0) { b = b + n; }
+    if (a < 0) { a = 0; }
+    if (b > n) { b = n; }
+    forge out: Array<obsidian> = [];
+    forge i: stone = a;
+    while (i < b) { ofs_array_push(out, xs[i]); i = i + 1; }
+    return out;
+}
+
+vein py2_slice_stone(xs: Array<stone>, a: stone, b: stone) -> Array<stone> {
+    forge n: stone = ofs_array_len(xs);
+    if (a < 0) { a = a + n; }
+    if (b < 0) { b = b + n; }
+    if (a < 0) { a = 0; }
+    if (b > n) { b = n; }
+    forge out: Array<stone> = [];
+    forge i: stone = a;
+    while (i < b) { ofs_array_push(out, xs[i]); i = i + 1; }
+    return out;
+}
+
+vein py2_index_stone(xs: Array<stone>, v: stone) -> stone {
+    forge i: stone = 0;
+    while (i < ofs_array_len(xs)) {
+        if (xs[i] == v) { return i; }
+        i = i + 1;
+    }
+    quake "valor nao esta na lista";
+    return -1;
+}
+
+vein py2_remove_stone(xs: Array<stone>, v: stone) {
+    forge i: stone = 0;
+    while (i < ofs_array_len(xs)) {
+        if (xs[i] == v) {
+            forge j: stone = i;
+            while (j < ofs_array_len(xs) - 1) { xs[j] = xs[j + 1]; j = j + 1; }
+            ofs_array_pop(xs);
+            return;
+        }
+        i = i + 1;
+    }
+    quake "valor nao esta na lista";
+}
+
+core main() {
+    forge xs: Array<stone>;
+    forge ws: Array<obsidian>;
+    xs = [5, 3, 8, 3];
+    py2_remove_stone(xs, 3);
+    echo("" + xs[1] + " " + xs[2]);
+    echo(py2_index_stone(xs, 8));
+    ws = ["a", "b", "c"];
+    echo("" + py2_slice_obsidian(ws, 0, 2)[1] + " " + py2_slice_stone(xs, -(2), ofs_array_len(xs))[0]);
+}
+

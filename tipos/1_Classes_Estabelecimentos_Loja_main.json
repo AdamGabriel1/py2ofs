@@ -1,0 +1,9 @@
+{
+  "_aviso": "palpites gerados por tools/preencher_tipos.py: revisar antes de usar",
+  "_fontes": {
+    "Loja.remover_produto.nome_produto": "padrão",
+    "Loja.verificar_estoque.nome_produto": "padrão"
+  },
+  "Loja.remover_produto.nome_produto": "str",
+  "Loja.verificar_estoque.nome_produto": "str"
+}
