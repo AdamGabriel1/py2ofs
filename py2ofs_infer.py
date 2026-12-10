@@ -253,7 +253,7 @@ class InferMixin:
             for t in known[1:]:
                 rt, conflict = unify(rt, t)
                 if conflict:
-                    return None  # o erro é emitido em py2ofs_expr.boolop, uma vez só
+                    return rt  # o erro é emitido em py2ofs_expr.boolop, uma vez só; tipo None geraria "não identificado" em cascata
             return rt
         if isinstance(e, ast.UnaryOp):
             return "bool" if isinstance(e.op, ast.Not) else self.typ(e.operand, ctx)

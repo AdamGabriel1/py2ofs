@@ -7,3 +7,6 @@ __pycache__/
 
 # Binários gerados pelo compilador OFS
 *.bin
+
+# Memória da ferramenta de orquestração
+.team/

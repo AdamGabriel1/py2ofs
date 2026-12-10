@@ -125,6 +125,7 @@ class Classes(unittest.TestCase):
     def test_and_or_de_tipos_diferentes_erra_uma_vez(self):
         _, _, errors = tr('x = 1 or "a"\n')
         self.assertEqual(sum("and/or com operandos de tipos diferentes" in e for e in errors), 1)
+        self.assertEqual(len(errors), 1, errors)  # sem "tipo de 'x' não identificado" em cascata
 
     def test_zero_elevado_a_negativo_literal_e_erro(self):
         _, _, errors = tr("x = 0 ** -1\n")
@@ -1180,6 +1181,34 @@ class CorrecoesExpressoes(unittest.TestCase):
     def test_potencia_negativa_nao_usa_potencia_inteira(self):
         code = body("print(2 ** -1 == 0.5)\n")
         self.assertNotRegex(code, r"\w+_pow_i\(2, -\(1\)\)")
+
+    def test_potencia_float_base_zero_expoente_negativo_tem_checagem(self):
+        code = body("b = 0.0\ne = -1\nprint(b ** e)\n")
+        self.assertIn('quake "0 elevado a expoente negativo e divisao por zero"', code)
+        self.assertRegex(code, r"vein py2_pow_f\(.*\{\n    if \(\(e < 0\) && \(b == 0\.0\)\)")
+
+    @requer_ofs
+    def test_potencia_float_base_zero_expoente_negativo_falha_em_runtime(self):
+        code = body("b = 0.0\ne = -1\nprint(b ** e)\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "m.ofs")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(code)
+            out = subprocess.run([OFS_BIN, "run", path], capture_output=True, text=True, timeout=120)
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("0 elevado a expoente negativo e divisao por zero", out.stdout + out.stderr)
+
+    @requer_ofs
+    def test_potencia_float_base_dois_expoente_negativo_continua_valida(self):
+        code = body("b = 2.0\ne = -1\nprint(b ** e)\n")
+        self.assertIn("py2_pow_f(b, e)", code)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "m.ofs")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(code)
+            chk = subprocess.run([OFS_BIN, "check", path], capture_output=True, text=True, timeout=120)
+        self.assertEqual(chk.returncode, 0, chk.stdout + chk.stderr)
+        self.assertEqual(_roda_ofs("b = 2.0\ne = -1\nprint(b ** e)\n"), "0.5\n")
 
     def test_bool_igual_inteiro_converte_bool(self):
         code = body("print(1 == True)\n")

@@ -32,8 +32,9 @@ class RuntimeMixin:
                     '    if (e < 0) { quake "potencia com expoente negativo nao cabe em inteiro"; }',
                     "    forge r: stone = 1;", "    forge i: stone = 0;",
                     "    while (i < e) { r = r * b; i = i + 1; }", "    return r;", "}", ""]
-        if "pow_f" in h:
+        if "pow_f" in h:  # base 0 com expoente negativo é divisão por zero no Python: erro, não inf/0 silencioso
             out += ["vein py2_pow_f(b: crystal, e: stone) -> crystal {",
+                    '    if ((e < 0) && (b == 0.0)) { quake "0 elevado a expoente negativo e divisao por zero"; }',
                     "    forge r: crystal = 1.0;", "    forge i: stone = 0;",
                     "    forge n: stone = e;", "    if (e < 0) { n = 0 - e; }",
                     "    while (i < n) { r = r * b; i = i + 1; }",
