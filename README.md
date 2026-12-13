@@ -1,6 +1,6 @@
 # py2ofs
 
-Tradutor de Python orientado a objetos para [OFS](https://github.com/AdamGabriel1/ofs-libs) (Obsidian Fault Script).
+Tradutor de Python orientado a objetos para [OFS](https://github.com/Samwns/Obsidian-Fault-Script) (Obsidian Fault Script).
 
 Pesquisa de sintaxe e mapeamento: `docs/pesquisa-sintaxe-ofs.md` (referência histórica).
 
@@ -90,7 +90,7 @@ Chaves que não correspondem a nada no código, ou que a inferência já resolve
 
 ## Limites conhecidos
 
-- Divisão `/` sempre gera `crystal`, como no Python 3. `//` com inteiros trunca para zero, e o Python arredonda para baixo.
+- Divisão `/` sempre gera `crystal`, como no Python 3. `//` com inteiros usa `py2_floordiv_stone`, que arredonda para baixo como o Python (`-7 // 2 == -4`).
 - `print` com vários argumentos junta com espaço, porque `echo` não põe separador.
 - Ternário na condição de `while` e no iterável de `for` é recusado (o tradutor não tem onde colocar o `if` temporário). Ternário no corpo do `while` é aceito.
 - Ternário dentro de `and`/`or` é avaliado antes do comando, sem curto-circuito.
