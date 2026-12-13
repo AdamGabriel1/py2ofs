@@ -99,7 +99,45 @@ Chaves que não correspondem a nada no código, ou que a inferência já resolve
 
 ## Bug do compilador OFS encontrado
 
-Relato do autor, não reproduzido nesta revisão. `ofs build` (nativo) falha com `use of undefined value '@__ofs_err_pending'` em programas que usam `habit` dentro de `Array<Habit>`, mesmo sem código gerado pelo tradutor. Segundo o relato, `ofs run` executa corretamente, e os testes de ponta a ponta usam `ofs run`.
+Reproduzido e localizado. `ofs build` (nativo, LLVM) falha com `use of undefined value '@__ofs_err_pending'` quando o programa chama um método de um `habit` e não contém nenhum `throw`. Não depende de array: a chamada direta `t.area()` também falha. `ofs run` executa o mesmo programa corretamente, e os testes de ponta a ponta usam `ofs run`.
+
+Reprodução mínima, escrita direto em OFS (sem tradutor), salva como `a.ofs`:
+
+```ofs
+habit Forma {
+    vein area(self) -> stone;
+}
+
+monolith Quad {
+    lado: stone
+}
+
+impl Quad {
+    vein new(lado: stone) -> Quad {
+        forge obj: Quad;
+        obj.lado = lado;
+        return obj;
+    }
+}
+
+impl Forma for Quad {
+    vein area(self) -> stone {
+        return self.lado;
+    }
+}
+
+core main() {
+    forge t: Forma = Quad.new(4);
+    echo(t.area());
+}
+```
+
+- `ofs build a.ofs -o a` sai com código 1 e o erro acima.
+- `ofs run a.ofs` imprime `4`.
+- Causa provável (leitura do código-fonte do compilador, `ofs/ofscc/llvmgen.ofs`, não confirmada por patch): o despacho de chamadas de `habit` (`__habit_call`, linhas ~5323 e ~5330) chama `emit_throw_check()` sem checar `_throw_used`. Esse teste lê `@__ofs_err_pending`, que só é declarado quando o programa tem `throw` (linhas ~3305 e ~2616). Sem o `throw`, o global não existe e o `build` falha. Uma correção provável é proteger essas duas chamadas com `if (_throw_used)`, como já fazem outros pontos do mesmo arquivo; isso ainda precisa ser testado.
+- O exemplo `exemplos/abstratas.ofs` falha no `build` pelo mesmo motivo, e o `ofs run` dele confere com `exemplos/abstratas.saida`.
+
+Versão do compilador usada na reprodução: `ofs` 3.0.13 (`/usr/bin/ofs`).
 
 ## Testes
 
